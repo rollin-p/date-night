@@ -41,7 +41,8 @@
         #screen4,
         #screen5,
         #movieScreen,
-        #activityScreen {
+        #activityScreen,
+        #stayInScreen {
             display: none;
         }
     .confirmationCard {
@@ -108,7 +109,8 @@
 #screen3,
 #screen4,
 #movieScreen,
-#activityScreen {
+#activityScreen,
+#stayInScreen {
     background-color: white;
     width: 80%;
     max-width: 550px;
@@ -167,6 +169,14 @@ button:hover {
         font-size: 16px;
     }
 }
+.reactionsGif {
+    width: 180px;
+    max-width: 70%;
+    height: auto;
+    border-radius: 15px;
+    margin-bottom: 20px;
+
+}
         </style>
     </head>
 <body>
@@ -192,6 +202,7 @@ button:hover {
         <button type = "button" id="dinnerButton">Dinner🍽️</button>
         <button id="movieButton">Movies🍿</button>
         <button id= "activityButton">Activity🎳</button>
+        <button id = "stayInButton">Staying In 😉🛌</button>
         <button id = "surpriseButton"> Surprise Me🎁</button>
 </div>
 <div id="screen3">
@@ -235,6 +246,27 @@ button:hover {
         <button id="paintButton">Paint & Sip 🎨</button>
         <button id="activitySurpriseButton">Surprise Me 🎲</button>
 </div>
+<form id="dateForm" style="display: none;">
+    <input type="hidden" id="formPlan" name="plan" data-fs-field>
+    <input type="hidden" id="formChoice" name="choice" data-fs-field>
+    <input type="hidden" id="formDate" name="date" data-fs-field>
+    <input type="hidden" id="formTime" name="time" data-fs-field>
+
+    <button type="submit" data-fs-submit-btn>Send</button>
+</form>
+
+<div data-fs-success></div>
+<div data-fs-error></div>
+
+<div id="stayInScreen">
+    <h2>Okayyy, what kind of staying-in night? 👀❤️</h2>
+    <p>Pick the vibe:</p>
+
+    <button id="movieCuddleButton">Movie + Cuddles 🍿❤️</button>
+    <button id="cookTogetherButton">Cook Together 🍝</button>
+    <button id="makeOutButton">Make Out😉🍆💦</button>
+    <button id="stayInSurpriseButton">You Pick 😌</button>
+</div>
     <script>
     const yesButton = document.getElementById("yesButton");
     const noButton = document.getElementById("noButton");
@@ -268,6 +300,17 @@ button:hover {
     const timePicker = document.getElementById("timePicker");
     const reactionScreen = document.getElementById("reactionScreen");
     const reactionButton = document.getElementById("reactionButton");
+    const dateForm = document.getElementById("dateForm");
+    const formPlan = document.getElementById("formPlan");
+    const formChoice = document.getElementById("formChoice");
+    const formDate = document.getElementById("formDate");
+    const formTime = document.getElementById("formTime");
+    const stayInButton = document.getElementById("stayInButton");
+    const stayInScreen = document.getElementById("stayInScreen");
+    const movieCuddleButton = document.getElementById("movieCuddleButton");
+    const cookTogetherButton = document.getElementById("cookTogetherButton");
+    const makeOutButton = document.getElementById("makeOutButton");
+    const stayInSurpriseButton = document.getElementById("stayInSurpriseButton")
     let selectedTime = "";
     let dinnerChoice = "";
     let selectedDate = "";
@@ -289,22 +332,32 @@ button:hover {
     }
     fancyButton.addEventListener("click", function() {
         dinnerChoice = "Fancy Dinner🥂";
+        specificChoice = dinnerChoice;
         screen3.style.display = "none";
         screen4.style.display = "block";
         screen4.classList.add ("fadeIn");
     });
+    stayInButton.addEventListener("click", function(){
+        dateType = "Staying In 😉🛌";
+       
+        screen2.style.display = "none";
+        stayInScreen.style.display = "block";
+        stayInScreen.classList.add ("fadeIn");
+    });
     casualButton.addEventListener("click", function() {
         dinnerChoice = "Casual Dinner🥪";
+        specificChoice = dinnerChoice;
         screen3.style.display = "none";
         screen4.style.display = "block";
         screen4.classList.add("fadeIn");
     });
     newButton.addEventListener("click", function(){
         dinnerChoice = "Something New👀";
+        specificChoice = dinnerChoice;
         screen3.style.display = "none";
         screen4.style.display = "block";
         screen4.classList.add ("fadeIn");
-    })
+    });
     yesButton.addEventListener("click", function() {
         screen1.style.display = "none";
         reactionScreen.style.display = "block";
@@ -324,6 +377,7 @@ button:hover {
     });
     surpriseButton.addEventListener("click",function(){
         dateType = "Surprise Me 🎁"
+        specificChoice = "You handle everything ☺️"
         screen2.style.display = "none";
         alert("Ohhhh, you trust me that much?👀😂❤️\nNo questions then. I'll handle the plan😚\nJust tell me when you're free.");
         screen4.style.display ="block";
@@ -333,7 +387,36 @@ button:hover {
     reactionScreen.style.display = "none";
     screen2.style.display = "block";
     screen2.classList.add("fadeIn");
+
 });
+movieCuddleButton.addEventListener ("click", function(){
+    specificChoice = "Movie + Cuddles 🍿❤️";
+    stayInScreen.style.display = "none";
+    screen4.style.display = "block";
+    screen4.classList.add("fadeIn");
+});
+
+cookTogetherButton.addEventListener("click", function() {
+    specificChoice = "Cook Together 🍝";
+    stayInScreen.style.display = "none";
+    screen4.style.display = "block";
+    screen4.classList.add("fadeIn");
+});
+
+makeOutButton.addEventListener("click", function() {
+    specificChoice = "Make Out 😉🍆💦";
+    stayInScreen.style.display = "none";
+    screen4.style.display = "block";
+    screen4.classList.add("fadeIn");
+});
+
+stayInSurpriseButton.addEventListener("click", function() {
+    specificChoice = "You Pick 😌";
+    stayInScreen.style.display = "none";
+    screen4.style.display = "block";
+    screen4.classList.add("fadeIn");
+});
+
     dateButton.addEventListener("click", function() {
         selectedDate = datePicker.value;
         selectedTime = timePicker.value;
@@ -345,21 +428,27 @@ button:hover {
         screen4.style.display = "none";
         screen5.style.display = "block";
         screen5.classList.add ("fadeIn");
+
         for (let i = 0; i< 15; i++) {
             setTimeout(createHeart, i * 150);
         }
-        finalSummary.innerHTML = 
-        "You picked: <strong>" + dinnerChoice + "<strong><br>" +
-        "Date: <strong>" + selectedDate + "</strong><br><br>" +
-        "Time: <strong>" + selectedTime + "</strong><br><br>" +
-        "I'll handle the rest ☺️❤️";
-     });
+    
      finalSummary.innerHTML = 
      "Plan: <strong>" + dateType + "<strong><br>"+
      "Choice: <strong>" + specificChoice + "<strong><br>" +
      "Date: <strong>" + selectedDate + "<strong><br>" +
         "Time: <strong>" + selectedTime + "<strong><br><br>" +
       "I'll handle the rest ☺️❤️"
+formPlan.value = dateType;
+formChoice.value = specificChoice;
+formDate.value = selectedDate;
+formTime.value = selectedTime;
+
+dateForm.requestSubmit();
+
+});
+    
+
      movieButton.addEventListener("click", function(){
         dateType = "Movies 🍿";
         screen2.style.display = "none";
@@ -368,60 +457,70 @@ button:hover {
      });
      comedyButton.addEventListener("click", function(){
         movieChoice = "Comedy 😂";
+        specificChoice = movieChoice;
         movieScreen.style.display = "none";
         screen4.style.display = "block";
         screen4.classList.add ("fadeIn");
      });
      horrorButton.addEventListener("click", function(){
         movieChoice = "Horror 😱";
+        specificChoice = movieChoice;
         movieScreen.style.display = "none";
         screen4.style.display = "block";
         screen4.classList.add ("fadeIn");
     });
     romanceButton.addEventListener("click", function(){
         movieChoice = "Romance ❤️"
+        specificChoice = movieChoice;
         movieScreen.style.display = "none";
         screen4.style.display = "block";
         screen4.classList.add ("fadeIn");
     });
     youPickMovieButton.addEventListener("click", function(){
         movieChoice = "You Pick 🎲";
+        specificChoice = movieChoice;
         movieScreen.style.display = "none";
         screen4.style.display = "block";
         screen4.classList.add ("fadeIn");
     });
     actionButton.addEventListener("click", function(){
         movieChoice = "Action 💥";
+        specificChoice = movieChoice;
         movieScreen.style.display = "none";
         screen4.style.display = "block";
         screen4.classList.add ("fadeIn");
     });
     bowlingButton.addEventListener("click", function(){
         activityChoice = "Bowling🎳";
+        specificChoice = activityChoice;
         activityScreen.style.display = "none";
         screen4.style.display = "block";
         screen4.classList.add ("fadeIn");
     });
     arcadeButton.addEventListener("click",function(){
         activityChoice = "Arcade🕹️";
+        specificChoice = activityChoice;
         activityScreen.style.display = "none";
         screen4.style.display = "block";
         screen4.classList.add ("fadeIn");
     });
     golfButton.addEventListener("click",function(){
         activityChoice = "Mini Golf⛳️";
+        specificChoice = activityChoice;
         activityScreen.style.display = "none";
         screen4.style.display = "block";
         screen4.classList.add ("fadeIn");
     });
     paintButton.addEventListener("click",function(){
         activityChoice = "Paint & Sip🎨";
+        specificChoice = activityChoice;
         activityScreen.style.display = "none";
         screen4.style.display = "block";
         screen4.classList.add ("fadeIn");
     });
     activitySurpriseButton.addEventListener("click",function(){
         activityChoice = "Surprise Me🎲";
+        specificChoice = activityChoice;
         activityScreen.style.display = "none";
         screen4.style.display = "block";
         screen4.classList.add ("fadeIn");
@@ -471,5 +570,23 @@ function createHeart() {
 }
 
 </script>
+
+
+<script>
+    window.formspree = window.formspree || function () {
+        (formspree.q = formspree.q || []).push(arguments);
+    };
+
+    formspree("initForm", {
+        formElement: "#dateForm",
+        formId: "mzepvnol"
+    });
+</script>
+
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+
+
+</body>
+</html>
 </body>
 </html>
