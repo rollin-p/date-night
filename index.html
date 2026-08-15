@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>TEST123</title>
+        <style>
+            body {
+                background-color: #ff85a2;
+                text-align: center;
+                font-family: Arial, Helvetica, sans-serif;
+                padding-top: 120px;
+            }
+            h1 {
+                font-size: 50px;
+                margin-bottom: 10px;
+            }
+            h2{font-size: 50px;
+            margin-bottom: 10px;
+        }
+        p {
+            font-size: 20px;
+        }
+        button{
+            font-size: 18px;
+            padding: 12px 25px;
+            margin: 10px;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+        }
+        #yesButton {
+            background-color: green;
+            color: white;
+        }
+        #noButton {
+            background-color: red;
+            color: white;
+        }
+        #reactionScreen,
+        #screen2,
+        #screen3,
+        #screen4,
+        #screen5,
+        #movieScreen,
+        #activityScreen {
+            display: none;
+        }
+    .confirmationCard {
+    background-color: white;
+    width: 80%;
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.confirmationCard h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+#finalSummary {
+    font-size: 20px;
+    line-height: 1.8;
+}
+
+.finalMessage {
+    margin-top: 25px;
+    font-size: 18px;
+    font-style: italic;
+}
+.fadeIn {
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 30px;
+    animation: floatHeart 3s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes floatHeart {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(-100vh);
+        opacity: 0;
+    }
+}
+#screen1,
+#screen2,
+#screen3,
+#screen4,
+#movieScreen,
+#activityScreen {
+    background-color: white;
+    width: 80%;
+    max-width: 550px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+button {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+@media (max-width: 600px) {
+
+    body {
+        padding-top: 40px;
+    }
+
+    #screen1,
+    #screen2,
+    #screen3,
+    #screen4,
+    #movieScreen,
+    #activityScreen,
+    .confirmationCard {
+        width: 90%;
+        padding: 20px;
+        margin: 20px auto;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+    h2 {
+        font-size: 26px;
+    }
+
+    p {
+        font-size: 17px;
+    }
+
+    button {
+        width: 90%;
+        margin: 8px auto;
+        display: block;
+    }
+
+    input[type="date"] {
+        width: 90%;
+        padding: 12px;
+        font-size: 16px;
+    }
+}
+        </style>
+    </head>
+<body>
+<div id="screen1">
+    <h1>Date Night</h1>
+    <h2>Hey Pretty Girl</h2>
+    <p>I have a Question.......</p>
+    <button type= "button" id="yesButton">YES❤️</button>
+    <button id="noButton">No☹️</button>
+</div>
+
+<div id="reactionScreen">
+    <img src="reaction.gif" alt="Cute reaction" class = "reactionGif">
+    <h2>WAIT YOU ACTUALLY SAID YES?? 😭❤️</h2>
+
+    <p>I was so ready for you to keep trying to press no 😂</p>
+
+    <button id="reactionButton">okay okay! →</button>
+</div>
+<div id="screen2">
+    <h2>I knew you'd say yes❤️😌</h2>
+    <p>So... what are we doing?
+        <button type = "button" id="dinnerButton">Dinner🍽️</button>
+        <button id="movieButton">Movies🍿</button>
+        <button id= "activityButton">Activity🎳</button>
+        <button id = "surpriseButton"> Surprise Me🎁</button>
+</div>
+<div id="screen3">
+    <h2>Dinner it is 😍💕</h2>
+    <p>Now pick the vibe....</p>
+        <button id="fancyButton"> Fancy Dinner🥂</button>
+        <button id="casualButton"> Casual Dinner🥪</button>
+        <button id="newButton"> Something New👀</button>
+</div>
+<div id="screen4">
+    <h2> Perfect 🤩</h2>
+    <p>Now pick a day for our date❤️</p>
+    <input type="date" id="datePicker">
+    <input type = "time" id = "timePicker">
+    <button id="dateButton">Continue❤️</button>
+</div>
+<div id = "screen5">
+    <div class= "confirmationCard">
+    <h2>It's a date ❤️</h2>
+    <p id = "finalSummary"></p>
+    <p class = "finalMessage">
+        Just show up looking cute. I'll handle the rest ☺️❤️
+    </p>
+</div>
+    </div>
+<div id="movieScreen">
+    <h2>Movie night it is🍿❤️</h2>
+    <p>What are we watching? </p>
+        <button id ="comedyButton">Comedy 😂</button>
+        <button id="horrorButton">Horror 😱</button>
+        <button id="romanceButton">Romance ❤️</button>
+        <button id="actionButton">Action 💥</button>
+        <button id="youPickMovieButton">You Pick 🎲</button>
+</div>
+<div id="activityScreen">
+    <h2> okayyyy, let's do something fun 🤩</h2>
+    <p>Pick an activity:</p>
+        <button id="bowlingButton">Bowling 🎳</button>
+        <button id ="arcadeButton">Arcade 🕹️</button>
+        <button id="golfButton">Mini Golf ⛳️</button>
+        <button id="paintButton">Paint & Sip 🎨</button>
+        <button id="activitySurpriseButton">Surprise Me 🎲</button>
+</div>
+    <script>
+    const yesButton = document.getElementById("yesButton");
+    const noButton = document.getElementById("noButton");
+    const screen1 = document.getElementById("screen1");
+    const screen2 = document.getElementById("screen2");
+    const dinnerButton = document.getElementById("dinnerButton");
+    const screen3 = document. getElementById("screen3");
+    const fancyButton = document.getElementById("fancyButton");
+    const casualButton = document.getElementById("casualButton");
+    const newButton = document.getElementById("newButton");
+    const screen4 = document.getElementById("screen4");
+    const datePicker = document.getElementById("datePicker");
+    const dateButton = document.getElementById("dateButton");
+    const screen5 = document.getElementById("screen5");
+    const finalSummary = document.getElementById("finalSummary");
+    const movieButton = document.getElementById("movieButton");
+    const movieScreen = document.getElementById("movieScreen");
+    const comedyButton = document.getElementById("comedyButton");
+    const horrorButton = document.getElementById("horrorButton");
+    const romanceButton = document.getElementById("romanceButton");
+    const actionButton = document.getElementById("actionButton");
+    const youPickMovieButton = document.getElementById("youPickMovieButton");
+    const activityButton = document.getElementById("activityButton");
+    const activityScreen = document.getElementById("activityScreen");
+    const bowlingButton = document.getElementById("bowlingButton");
+    const arcadebutton = document.getElementById("arcadeButton");
+    const golfButton = document.getElementById("golfButton");
+    const paintButton = document.getElementById("paintButton");
+    const activitySurpriseButton = document.getElementById("activitySurpriseButton");
+    const surpriseButton = document.getElementById("surpriseButton");
+    const timePicker = document.getElementById("timePicker");
+    const reactionScreen = document.getElementById("reactionScreen");
+    const reactionButton = document.getElementById("reactionButton");
+    let selectedTime = "";
+    let dinnerChoice = "";
+    let selectedDate = "";
+    let movieChoice = "";
+    let dateType = "";
+    let specificChoice = "";
+    let activityChoice = "";
+    if (dateType === "Dinner 🍽️"){
+        specificChoice = dinnerChoice;
+    }
+    if (dateType === "Movies 🍿"){
+        specificChoice = movieChoice;
+    }
+    if (dateType === "Activity🎳"){
+        specificChoice = activityChoice;
+    }
+    if (dateType === "Surprise Me 🎁"){
+        specificChoice = "I'm handling everything 😌";
+    }
+    fancyButton.addEventListener("click", function() {
+        dinnerChoice = "Fancy Dinner🥂";
+        screen3.style.display = "none";
+        screen4.style.display = "block";
+        screen4.classList.add ("fadeIn");
+    });
+    casualButton.addEventListener("click", function() {
+        dinnerChoice = "Casual Dinner🥪";
+        screen3.style.display = "none";
+        screen4.style.display = "block";
+        screen4.classList.add("fadeIn");
+    });
+    newButton.addEventListener("click", function(){
+        dinnerChoice = "Something New👀";
+        screen3.style.display = "none";
+        screen4.style.display = "block";
+        screen4.classList.add ("fadeIn");
+    })
+    yesButton.addEventListener("click", function() {
+        screen1.style.display = "none";
+        reactionScreen.style.display = "block";
+        reactionScreen.classList.add ("fadeIn");
+    });
+    dinnerButton.addEventListener("click", function() {
+        dateType = "Dinner 🍽️";
+        screen2.style.display = "none";
+        screen3.style.display = "block";
+        screen3.classList.add("fadeIn");
+    });
+    activityButton.addEventListener("click", function(){
+        dateType = "Activity🎳";
+        screen2.style.display = "none";
+        activityScreen.style.display = "block";
+        activityScreen.classList.add ("fadeIn");
+    });
+    surpriseButton.addEventListener("click",function(){
+        dateType = "Surprise Me 🎁"
+        screen2.style.display = "none";
+        alert("Ohhhh, you trust me that much?👀😂❤️\nNo questions then. I'll handle the plan😚\nJust tell me when you're free.");
+        screen4.style.display ="block";
+        screen4.classList.add ("fadeIn");
+    });
+    reactionButton.addEventListener("click", function() {
+    reactionScreen.style.display = "none";
+    screen2.style.display = "block";
+    screen2.classList.add("fadeIn");
+});
+    dateButton.addEventListener("click", function() {
+        selectedDate = datePicker.value;
+        selectedTime = timePicker.value;
+
+        if (selectedDate === "" || selectedTime === "") {
+            alert("pick a date and time first❤️");
+            return;
+        }
+        screen4.style.display = "none";
+        screen5.style.display = "block";
+        screen5.classList.add ("fadeIn");
+        for (let i = 0; i< 15; i++) {
+            setTimeout(createHeart, i * 150);
+        }
+        finalSummary.innerHTML = 
+        "You picked: <strong>" + dinnerChoice + "<strong><br>" +
+        "Date: <strong>" + selectedDate + "</strong><br><br>" +
+        "Time: <strong>" + selectedTime + "</strong><br><br>" +
+        "I'll handle the rest ☺️❤️";
+     });
+     finalSummary.innerHTML = 
+     "Plan: <strong>" + dateType + "<strong><br>"+
+     "Choice: <strong>" + specificChoice + "<strong><br>" +
+     "Date: <strong>" + selectedDate + "<strong><br>" +
+        "Time: <strong>" + selectedTime + "<strong><br><br>" +
+      "I'll handle the rest ☺️❤️"
+     movieButton.addEventListener("click", function(){
+        dateType = "Movies 🍿";
+        screen2.style.display = "none";
+        movieScreen.style.display = "block";
+        movieScreen.classList.add("fadeIn");
+     });
+     comedyButton.addEventListener("click", function(){
+        movieChoice = "Comedy 😂";
+        movieScreen.style.display = "none";
+        screen4.style.display = "block";
+        screen4.classList.add ("fadeIn");
+     });
+     horrorButton.addEventListener("click", function(){
+        movieChoice = "Horror 😱";
+        movieScreen.style.display = "none";
+        screen4.style.display = "block";
+        screen4.classList.add ("fadeIn");
+    });
+    romanceButton.addEventListener("click", function(){
+        movieChoice = "Romance ❤️"
+        movieScreen.style.display = "none";
+        screen4.style.display = "block";
+        screen4.classList.add ("fadeIn");
+    });
+    youPickMovieButton.addEventListener("click", function(){
+        movieChoice = "You Pick 🎲";
+        movieScreen.style.display = "none";
+        screen4.style.display = "block";
+        screen4.classList.add ("fadeIn");
+    });
+    actionButton.addEventListener("click", function(){
+        movieChoice = "Action 💥";
+        movieScreen.style.display = "none";
+        screen4.style.display = "block";
+        screen4.classList.add ("fadeIn");
+    });
+    bowlingButton.addEventListener("click", function(){
+        activityChoice = "Bowling🎳";
+        activityScreen.style.display = "none";
+        screen4.style.display = "block";
+        screen4.classList.add ("fadeIn");
+    });
+    arcadeButton.addEventListener("click",function(){
+        activityChoice = "Arcade🕹️";
+        activityScreen.style.display = "none";
+        screen4.style.display = "block";
+        screen4.classList.add ("fadeIn");
+    });
+    golfButton.addEventListener("click",function(){
+        activityChoice = "Mini Golf⛳️";
+        activityScreen.style.display = "none";
+        screen4.style.display = "block";
+        screen4.classList.add ("fadeIn");
+    });
+    paintButton.addEventListener("click",function(){
+        activityChoice = "Paint & Sip🎨";
+        activityScreen.style.display = "none";
+        screen4.style.display = "block";
+        screen4.classList.add ("fadeIn");
+    });
+    activitySurpriseButton.addEventListener("click",function(){
+        activityChoice = "Surprise Me🎲";
+        activityScreen.style.display = "none";
+        screen4.style.display = "block";
+        screen4.classList.add ("fadeIn");
+    });
+    function moveNoButton() {
+        const maxX = window.innerWidth - noButton.offsetWidth;
+        const maxY = window.innerHeight - noButton.offsetHeight;
+
+        const randomX = Math.random() * maxX;
+        const randomY = Math.random () * maxY;
+
+        noButton.style.position = "fixed";
+        noButton.style.left = randomX + "px";
+        noButton.style.top = randomY + "px";
+    }
+document.addEventListener("mousemove", function (event){
+    const button = noButton.getBoundingClientRect();
+    const buttonX = button.left + button.width / 2;
+    const buttonY = button.top + button.height / 2;
+    const distanceX = event.clientX - buttonX;
+    const distanceY = event.clientY - buttonY;
+
+    const distance = Math.sqrt(
+        distanceX * distanceX + distanceY * distanceY
+    );
+    if (distance < 100) {
+        moveNoButton();
+    }
+});
+noButton.addEventListener("touchstart", function(event){
+    event.preventDefault();
+    moveNoButton();
+});
+function createHeart() {
+    const heart = document.createElement("div");
+
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    document.body.appendChild(heart);
+
+    setTimeout(function() {
+        heart.remove();
+    }, 3000);
+}
+
+</script>
+</body>
+</html>
